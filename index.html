@@ -258,3 +258,84 @@
                 <div class="input-group">
                     <span class="input-icon">💳</span>
                     <input type="text" name="account_last4" id="account_last4" maxlength="4" placeholder="คำตอบของคุณ" required>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="question-title">หมายเลขผู้ใช้ไฟฟ้า (CA / Ref.1) <span class="required">*</span></div>
+                <div class="input-group">
+                    <span class="input-icon">⚡</span>
+                    <input type="text" name="ca_number" id="ca_number" placeholder="คำตอบของคุณ" required>
+                </div>
+            </div>
+
+            <div class="page-indicator">หน้า 3 / 3</div>
+            <div class="btn-row">
+                <button type="button" class="btn btn-prev" onclick="prevStep(3)">ก่อนหน้า</button>
+                <button type="submit" class="btn btn-submit">ส่งข้อมูล</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    // 🔴 ลบข้อความภาษาไทยในเครื่องหมายคำพูด แล้ววางลิงก์ Web App URL ที่คัดลอกมาแทนที่ตรงนี้ครับ
+    const scriptURL = 'วางลิงก์_WEB_APP_URL_ที่นี่';
+
+    function nextStep(currentStep) {
+        if (currentStep === 1) {
+            const fullname = document.getElementById('fullname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            if (!fullname || !phone) {
+                alert('กรุณากรอก ชื่อ-สกุล และ เบอร์โทรศัพท์ ให้ครบถ้วน');
+                return;
+            }
+        }
+        document.getElementById('step' + currentStep).classList.remove('active');
+        document.getElementById('step' + (currentStep + 1)).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep(currentStep) {
+        document.getElementById('step' + currentStep).classList.remove('active');
+        document.getElementById('step' + (currentStep - 1)).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('peaForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.querySelector('.btn-submit');
+        btn.disabled = true;
+        btn.innerText = 'กำลังบันทึกข้อมูล...';
+
+        const formData = {
+            fullname: document.getElementById('fullname').value,
+            phone: document.getElementById('phone').value,
+            privilege: document.querySelector('input[name="privilege"]:checked').value,
+            bank: document.querySelector('input[name="bank"]:checked').value,
+            account_last4: document.getElementById('account_last4').value,
+            ca_number: document.getElementById('ca_number').value
+        };
+
+        fetch(scriptURL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        })
+        .then(() => {
+            alert('ส่งข้อมูลเรียบร้อยแล้ว');
+            document.getElementById('peaForm').reset();
+            location.reload();
+        })
+        .catch(error => {
+            alert('เกิดข้อผิดพลาดในการส่งข้อมูล');
+            btn.disabled = false;
+            btn.innerText = 'ส่งข้อมูล';
+        });
+    });
+</script>
+
+</body>
+</html>
