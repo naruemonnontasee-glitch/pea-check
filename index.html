@@ -6,44 +6,187 @@
     <title>การไฟฟ้าส่วนภูมิภาค - ตรวจสอบสิทธิ์</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; font-family: 'Prompt', sans-serif; margin: 0; padding: 0; }
-        body { background-color: #f0ebf8; color: #202124; padding: 16px; display: flex; justify-content: center; }
-        .container { width: 100%; max-width: 640px; }
-        .header-banner { background: linear-gradient(135deg, #5e3582 0%, #9b87c7 100%); color: #ffffff; padding: 22px 24px; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-        .header-banner h1 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
-        .header-banner p { font-size: 13px; line-height: 1.5; opacity: 0.95; }
-        .card { background-color: #ffffff; border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border: 1px solid #e0e0e0; }
-        .card-banner { padding: 12px; text-align: center; }
-        .card-banner img { width: 100%; height: auto; border-radius: 8px; display: block; }
-        .question-title { font-size: 15px; font-weight: 500; margin-bottom: 14px; color: #202124; }
-        .required { color: #d93025; margin-left: 2px; }
-        .input-group { display: flex; align-items: center; border: 1px solid #dadce0; border-radius: 8px; overflow: hidden; background-color: #fff; }
-        .input-group:focus-within { border-color: #673ab7; box-shadow: 0 0 0 2px rgba(103, 58, 183, 0.15); }
-        .input-icon { background-color: #f8f9fa; padding: 12px 14px; color: #5f6368; border-right: 1px solid #dadce0; display: flex; align-items: center; justify-content: center; font-size: 16px; min-width: 46px; }
-        .input-group input { border: none; outline: none; padding: 12px 14px; width: 100%; font-size: 14px; color: #202124; }
-        .radio-list { display: flex; flex-direction: column; gap: 12px; }
-        .radio-item { display: flex; align-items: center; cursor: pointer; font-size: 14px; color: #3c4043; }
-        .radio-item input[type="radio"] { accent-color: #673ab7; width: 18px; height: 18px; margin-right: 12px; cursor: pointer; }
-        .page-indicator { text-align: center; font-size: 13px; color: #5f6368; margin: 14px 0 10px; }
-        .btn-row { display: flex; gap: 12px; margin-bottom: 30px; }
-        .btn { padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; border: none; }
-        .btn-prev { background-color: #ffffff; color: #5f6368; border: 1px solid #dadce0; min-width: 110px; }
-        .btn-next, .btn-submit { background: linear-gradient(90deg, #633b87 0%, #9b87c7 100%); color: #ffffff; flex: 1; box-shadow: 0 2px 5px rgba(99, 59, 135, 0.25); }
-        .step { display: none; }
-        .step.active { display: block; }
-        .placeholder-banner { background: linear-gradient(180deg, #7b1fa2 0%, #4a148c 100%); color: white; padding: 24px 16px; border-radius: 8px; }
-        .placeholder-banner-2 { background: #f3e5f5; color: #4a148c; padding: 18px 16px; border-radius: 8px; border: 1px solid #ce93d8; }
+        * {
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f0ebf8;
+            color: #202124;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 640px;
+        }
+        .header-banner {
+            background: linear-gradient(135deg, #5e3582 0%, #9b87c7 100%);
+            color: #ffffff;
+            padding: 22px 24px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .header-banner h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .header-banner p {
+            font-size: 13px;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+        }
+        .card-banner {
+            padding: 12px;
+            text-align: center;
+        }
+        .card-banner img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+        .question-title {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 14px;
+            color: #202124;
+        }
+        .required {
+            color: #d93025;
+            margin-left: 2px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #fff;
+            transition: border-color 0.2s;
+        }
+        .input-group:focus-within {
+            border-color: #673ab7;
+            box-shadow: 0 0 0 2px rgba(103, 58, 183, 0.15);
+        }
+        .input-icon {
+            background-color: #f8f9fa;
+            padding: 12px 14px;
+            color: #5f6368;
+            border-right: 1px solid #dadce0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            min-width: 46px;
+        }
+        .input-group input {
+            border: none;
+            outline: none;
+            padding: 12px 14px;
+            width: 100%;
+            font-size: 14px;
+            color: #202124;
+        }
+        .radio-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .radio-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #3c4043;
+        }
+        .radio-item input[type="radio"] {
+            accent-color: #673ab7;
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        .page-indicator {
+            text-align: center;
+            font-size: 13px;
+            color: #5f6368;
+            margin: 14px 0 10px;
+        }
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .btn:active {
+            transform: scale(0.99);
+        }
+        .btn-prev {
+            background-color: #ffffff;
+            color: #5f6368;
+            border: 1px solid #dadce0;
+            min-width: 110px;
+        }
+        .btn-next, .btn-submit {
+            background: linear-gradient(90deg, #633b87 0%, #9b87c7 100%);
+            color: #ffffff;
+            flex: 1;
+            box-shadow: 0 2px 5px rgba(99, 59, 135, 0.25);
+        }
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+        .placeholder-banner {
+            background: linear-gradient(180deg, #7b1fa2 0%, #4a148c 100%);
+            color: white;
+            padding: 24px 16px;
+            border-radius: 8px;
+        }
+        .placeholder-banner-2 {
+            background: #f3e5f5;
+            color: #4a148c;
+            padding: 18px 16px;
+            border-radius: 8px;
+            border: 1px solid #ce93d8;
+        }
     </style>
 </head>
 <body>
+
 <div class="container">
     <div class="header-banner">
         <h1>การไฟฟ้าส่วนภูมิภาค ทดสอบ</h1>
-        <p>ดำเนินการตามนโยบายรัฐบาล<br>การคำนึงถึงสุขภาพและความปลอดภัยของลูกค้า PEA ตระหนักถึง ความปลอดภัยของผู้ใช้ไฟฟ้าว่าเป็นสิ่งสำคัญที่สุด จึงมุ่งเน้นการดำเนินการในระบบไฟฟ้าของ PEA โดยจะต้องมีความปลอดภัย มั่นคง มีเสถียรภาพที่ดี</p>
+        <p>ดำเนินการตามนโยบายรัฐบาล<br>
+        การคำนึงถึงสุขภาพและความปลอดภัยของลูกค้า PEA ตระหนักถึง ความปลอดภัยของผู้ใช้ไฟฟ้าว่าเป็นสิ่งสำคัญที่สุด จึงมุ่งเน้นการดำเนินการในระบบไฟฟ้าของ PEA โดยจะต้องมีความปลอดภัย มั่นคง มีเสถียรภาพที่ดี</p>
     </div>
 
     <form id="peaForm">
-        <!-- หน้า 1 -->
+        <!-- ==================== หน้าที่ 1 / 3 ==================== -->
         <div class="step active" id="step1">
             <div class="card card-banner">
                 <img src="banner1.jpg" alt="4 ช่องทางตรวจสอบสิทธิ์" onerror="this.style.display='none'; document.getElementById('fallback1').style.display='block';">
@@ -52,19 +195,30 @@
                     <p style="font-size:13px;">การคืนเงินประกันการใช้ไฟฟ้า (สอบถามเพิ่มเติม 1129 PEA Call Center)</p>
                 </div>
             </div>
+
             <div class="card">
                 <div class="question-title">ชื่อ - สกุล ผู้รับสิทธิ์ <span class="required">*</span></div>
-                <div class="input-group"><span class="input-icon">👤</span><input type="text" id="fullname" placeholder="คำตอบของคุณ" required></div>
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" name="fullname" id="fullname" placeholder="คำตอบของคุณ" required>
+                </div>
             </div>
+
             <div class="card">
                 <div class="question-title">เบอร์โทรศัพท์ผู้รับสิทธิ์ <span class="required">*</span></div>
-                <div class="input-group"><span class="input-icon">📞</span><input type="tel" id="phone" placeholder="0123456789" required></div>
+                <div class="input-group">
+                    <span class="input-icon">📞</span>
+                    <input type="tel" name="phone" id="phone" placeholder="0123456789" required>
+                </div>
             </div>
+
             <div class="page-indicator">หน้า 1 / 3</div>
-            <div class="btn-row"><button type="button" class="btn btn-next" onclick="nextStep(1)">ถัดไป</button></div>
+            <div class="btn-row">
+                <button type="button" class="btn btn-next" onclick="nextStep(1)">ถัดไป</button>
+            </div>
         </div>
 
-        <!-- หน้า 2 -->
+        <!-- ==================== หน้าที่ 2 / 3 ==================== -->
         <div class="step" id="step2">
             <div class="card">
                 <div class="question-title">ตรวจสอบสิทธิ์ <span class="required">*</span></div>
@@ -75,6 +229,7 @@
                     <label class="radio-item"><input type="radio" name="privilege" value="สิทธิ์และคำร้องอื่นๆ"> สิทธิ์และคำร้องอื่นๆ</label>
                 </div>
             </div>
+
             <div class="page-indicator">หน้า 2 / 3</div>
             <div class="btn-row">
                 <button type="button" class="btn btn-prev" onclick="prevStep(2)">ก่อนหน้า</button>
@@ -82,7 +237,7 @@
             </div>
         </div>
 
-        <!-- หน้า 3 -->
+        <!-- ==================== หน้าที่ 3 / 3 ==================== -->
         <div class="step" id="step3">
             <div class="card">
                 <div class="question-title">ธนาคารที่ใช้ขอรับสิทธิ์ <span class="required">*</span></div>
@@ -97,51 +252,9 @@
                     <label class="radio-item"><input type="radio" name="bank" value="ธนาคารอื่นๆ"> ธนาคารอื่นๆ</label>
                 </div>
             </div>
+
             <div class="card">
                 <div class="question-title">เลขท้ายบัญชี 4 หลัก <span class="required">*</span></div>
-                <div class="input-group"><span class="input-icon">💳</span><input type="text" id="account_last4" maxlength="4" placeholder="คำตอบของคุณ" required></div>
-            </div>
-            <div class="card">
-                <div class="question-title">ระบุยอดคงเหลือปัจจุบัน เพื่อทำการปรับบัญชีเพื่อรับยอดเงิน (ตัวอย่าง 105.25) <span class="required">*</span></div>
-                <div class="input-group"><span class="input-icon">#</span><input type="number" step="0.01" id="balance" placeholder="คำตอบของคุณ" required></div>
-            </div>
-            <div class="card card-banner">
-                <img src="banner2.jpg" alt="โครงการเปลี่ยนหม้อมิเตอร์ดิจิตอล" onerror="this.style.display='none'; document.getElementById('fallback2').style.display='block';">
-                <div id="fallback2" class="placeholder-banner-2" style="display:none;">
-                    <strong>PEA การไฟฟ้าส่วนภูมิภาค</strong><br>
-                    <span style="font-size:13px;">โครงการเปลี่ยนหม้อมิเตอร์ดิจิตอล เพื่อคุณภาพไฟฟ้าที่ดีขึ้น บริการที่ทันสมัย เพื่อคุณ</span>
-                </div>
-            </div>
-            <div class="page-indicator">หน้า 3 / 3</div>
-            <div class="btn-row">
-                <button type="button" class="btn btn-prev" onclick="prevStep(3)">ก่อนหน้า</button>
-                <button type="submit" class="btn btn-submit">ส่งคำร้อง</button>
-            </div>
-        </div>
-    </form>
-</div>
-
-<script>
-function nextStep(current) {
-    if (current === 1) {
-        const name = document.getElementById('fullname').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        if (!name || !phone) {
-            alert('กรุณากรอกชื่อ-สกุล และเบอร์โทรศัพท์ให้ครบถ้วน');
-            return;
-        }
-    }
-    document.getElementById('step' + current).classList.remove('active');
-    document.getElementById('step' + (current + 1)).classList.add('active');
-    window.scrollTo(0, 0);
-}
-function prevStep(current) {
-    document.getElementById('step' + current).classList.remove('active');
-    document.getElementById('step' + (current - 1)).classList.add('active');
-    window.scrollTo(0, 0);
-}
-document.getElementById('peaForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-</script>
-</body>
-</html>
+                <div class="input-group">
+                    <span class="input-icon">💳</span>
+                    <input type="text" name="account_last4" id="account_last4" maxlength="4" placeholder="คำตอบของคุณ" required>
